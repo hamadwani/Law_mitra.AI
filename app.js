@@ -11,7 +11,9 @@ const messages = document.getElementById("chat-messages");
 const sendButton = document.getElementById("send-btn");
 const newChatButton = document.getElementById("new-chat-btn");
 const themeButton = document.getElementById("theme-btn");
+const landingThemeButton = document.getElementById("landing-theme-btn");
 const caseLibraryList = document.getElementById("case-library-list");
+const chatHistoryList = document.getElementById("chat-history-list");
 const caseCatalogGrid = document.getElementById("case-catalog-grid");
 const contactList = document.getElementById("help-contact-list");
 const mapActions = document.getElementById("map-actions");
@@ -19,6 +21,11 @@ const helpMap = document.getElementById("help-map");
 const mapOpenLink = document.getElementById("map-open-link");
 const mapStatus = document.getElementById("map-status");
 const useLocationButton = document.getElementById("use-location-btn");
+const currentLocationButton = document.getElementById("current-location-btn");
+const footerLocationButton = document.getElementById("footer-location-btn");
+const topbarLocationButton = document.getElementById("topbar-location-btn");
+const openChatButtons = document.querySelectorAll("[data-open-chat]");
+const landingLinks = document.querySelectorAll("[data-landing-link]");
 
 let isGenerating = false;
 let activeMapOption = MAP_HELP_OPTIONS[0];
@@ -26,18 +33,33 @@ let userCoordinates = null;
 let legalHelpMap = null;
 let mapMarkers = null;
 let userMarker = null;
+let chatHistory = [];
+let activeConversationId = null;
+let viewTransitionTimer = null;
 
 sendButton.addEventListener("click", () => sendMessage());
 newChatButton.addEventListener("click", startNewChat);
 themeButton.addEventListener("click", toggleTheme);
+landingThemeButton?.addEventListener("click", toggleTheme);
 input.addEventListener("keydown", handleKey);
 input.addEventListener("input", resizeInput);
 useLocationButton?.addEventListener("click", requestLocation);
+currentLocationButton?.addEventListener("click", requestLocation);
+footerLocationButton?.addEventListener("click", requestLocation);
+topbarLocationButton?.addEventListener("click", requestLocation);
+openChatButtons.forEach((button) => {
+  button.addEventListener("click", () => openChatView());
+});
+landingLinks.forEach((link) => {
+  link.addEventListener("click", () => showLandingView());
+});
 
 renderStructuredContent();
 initLiveMap();
 updateMap(activeMapOption);
-setDashboardMode(true);
+if (!document.body.classList.contains("is-landing")) {
+  showLandingView();
+}
 
 document.addEventListener("click", (event) => {
   const promptButton = event.target.closest("[data-prompt]");
@@ -48,6 +70,7 @@ document.addEventListener("click", (event) => {
 
   if (!prompt) return;
 
+  openChatView();
   input.value = prompt;
   resizeInput();
 
@@ -65,6 +88,7 @@ function sendMessage(forcedText) {
   if (!text || isGenerating) return;
 
   hideWelcome();
+  saveConversationStart(text);
   appendUserMessage(text);
   clearInput();
   showTyping();
@@ -106,7 +130,9 @@ function handleKey(event) {
 
 function startNewChat() {
 
+  openChatView();
   clearMemory();
+  activeConversationId = null;
   messages.querySelectorAll(".msg-user-wrap, .msg-ai-wrap").forEach((node) => {
     node.remove();
   });
@@ -117,9 +143,45 @@ function startNewChat() {
     welcome.style.display = "";
   }
 
-  setDashboardMode(true);
   clearInput();
   input.focus();
+}
+
+function openChatView() {
+
+  if (document.body.classList.contains("is-chat")) {
+    input.focus();
+    return;
+  }
+
+  window.clearTimeout(viewTransitionTimer);
+  document.body.classList.add("is-transitioning");
+
+  viewTransitionTimer = window.setTimeout(() => {
+    document.body.classList.remove("is-landing");
+    document.body.classList.add("is-chat");
+  }, 260);
+
+  window.setTimeout(() => {
+    document.body.classList.remove("is-transitioning");
+    legalHelpMap?.invalidateSize();
+    input.focus();
+  }, 760);
+}
+
+function showLandingView() {
+
+  window.clearTimeout(viewTransitionTimer);
+  document.body.classList.add("is-transitioning");
+
+  viewTransitionTimer = window.setTimeout(() => {
+    document.body.classList.add("is-landing");
+    document.body.classList.remove("is-chat");
+  }, 180);
+
+  window.setTimeout(() => {
+    document.body.classList.remove("is-transitioning");
+  }, 620);
 }
 
 function appendUserMessage(text) {
@@ -220,13 +282,57 @@ function hideWelcome() {
   if (welcome) {
     welcome.style.display = "none";
   }
-
-  setDashboardMode(false);
 }
 
-function setDashboardMode(value) {
+function saveConversationStart(text) {
 
-  document.body.classList.toggle("is-dashboard", value);
+  if (activeConversationId) return;
+
+  activeConversationId = window.crypto?.randomUUID?.() || String(Date.now());
+
+  chatHistory = [
+    {
+      id: activeConversationId,
+      title: text.length > 54 ? `${text.slice(0, 54)}...` : text,
+      prompt: text
+    },
+    ...chatHistory
+  ].slice(0, 12);
+
+  renderChatHistory();
+}
+
+function renderChatHistory() {
+
+  if (!chatHistoryList) return;
+
+  chatHistoryList.textContent = "";
+
+  if (chatHistory.length === 0) {
+    const empty = document.createElement("div");
+
+    empty.className = "history-empty";
+    empty.textContent = "No conversations yet";
+    chatHistoryList.appendChild(empty);
+    return;
+  }
+
+  chatHistory.forEach((item) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "history-item chat-history-item";
+    button.textContent = item.title;
+    button.addEventListener("click", () => {
+      startNewChat();
+      activeConversationId = item.id;
+      input.value = item.prompt;
+      resizeInput();
+      sendMessage(item.prompt);
+    });
+
+    chatHistoryList.appendChild(button);
+  });
 }
 
 function clearInput() {
@@ -255,6 +361,7 @@ function scrollBottom() {
 
 function renderStructuredContent() {
 
+  renderChatHistory();
   renderCaseLibrary();
   renderContactCards();
   renderMapActions();
@@ -535,10 +642,17 @@ function createExternalMapSearchUrl(query) {
 
 function setLocationButtonState(text, disabled) {
 
-  if (!useLocationButton) return;
+  [useLocationButton, currentLocationButton, topbarLocationButton].forEach((button) => {
+    if (!button) return;
 
-  useLocationButton.textContent = text;
-  useLocationButton.disabled = disabled;
+    button.textContent = text;
+    button.disabled = disabled;
+  });
+
+  if (footerLocationButton) {
+    footerLocationButton.title = text;
+    footerLocationButton.disabled = disabled;
+  }
 }
 
 function setMapStatus(text) {
@@ -638,21 +752,7 @@ function formatResponse(text) {
   const introHtml = formatContentLines(introLines);
 
   if (introHtml) {
-    const introText = introLines.join(" ");
-
-    if (sections.length > 0 || isRiskIntro(introText)) {
-      html += `
-        <div class="risk-banner">
-          <span class="risk-icon" aria-hidden="true">⚠</span>
-          <div class="risk-text">
-            <span class="risk-label">${getRiskLabel(introText)}</span>
-            ${introHtml}
-          </div>
-        </div>
-      `;
-    } else {
-      html += `<div class="response-lead">${introHtml}</div>`;
-    }
+    html += `<div class="response-lead">${introHtml}</div>`;
   }
 
   let templatesStarted = false;
@@ -733,21 +833,6 @@ function formatContentLines(rawLines) {
   html += closeOpenList(listType);
 
   return html;
-}
-
-function isRiskIntro(text) {
-
-  return /(urgent|risk|time-sensitive|danger|serious|safety|violence|threat)/i
-    .test(text);
-}
-
-function getRiskLabel(text) {
-
-  if (/(urgent|danger|serious|safety|violence|threat)/i.test(text)) {
-    return "High Risk";
-  }
-
-  return "Medium Risk";
 }
 
 function isDraftSection(heading) {

@@ -6,19 +6,23 @@ import {
 } from "./help.js";
 
 export const responses = {
-  general: `Tell me what happened in 3-5 lines.
+  general: `I’d like to understand your issue better.
+Can you explain what happened in a little more detail?
 
-Include:
+Helpful details:
 - who is involved
-- what happened
 - dates, amount, place, and platform if any
 - whether you have documents, chats, payment proof, or witnesses
 
-I can then map it to a likely legal case, possible sanctions or remedies, evidence to preserve, and next steps.
-
-You can also ask for nearby help, a map, a complaint email, or a short WhatsApp/SMS message.
-
 This is general legal information and not a substitute for a lawyer's advice.`,
+
+  lowConfidence: `I’m not fully sure what issue you’re facing yet.
+Could you explain your situation in a little more detail?
+
+For example, tell me:
+- what happened
+- who is involved
+- whether money, documents, threats, rent, salary, police, or a product/service is involved`,
 
   emergency: `If someone is in immediate danger, call emergency services or go to the nearest police station first.
 
@@ -225,11 +229,14 @@ export function generateDynamicResponse(intent, message) {
   }
 
   if (intent === "greeting") {
-    return random([
-      "Hey. Tell me what happened, or ask me to show legal cases with sanctions.",
-      "Hello. Share the facts and I will map the likely case, sanctions, evidence, and next steps.",
-      "Hi there. What legal issue are you facing today?"
-    ]);
+    return `Hi there 😊
+What do you need help with?
+
+You can:
+- describe your issue
+- upload a suspicious screenshot
+- ask about scams
+- generate complaint drafts`;
   }
 
   if (intent === "thanks") {

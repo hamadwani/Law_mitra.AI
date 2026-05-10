@@ -1,14 +1,31 @@
 export const greetings = [
 
-  "Hey 👋 How can I help you today?",
+  `Hi there 😊
+What do you need help with?
 
-  "Hello! Tell me what’s going on.",
+You can:
+- describe your issue
+- upload a suspicious screenshot
+- ask about scams
+- generate complaint drafts`,
 
-  "Hi there 😊 What do you need help with?",
+  `Hello 😊
+What would you like help with today?
 
-  "Hey! I’m here to assist you.",
+You can:
+- describe what happened
+- ask about your rights
+- check if something is a scam
+- create a complaint draft`,
 
-  "Good to see you. What can I do for you?"
+  `Hey 👋
+Tell me what you need help with.
+
+You can:
+- explain your situation
+- ask for next steps
+- ask about cyber scams
+- draft a message or complaint`
 ];
 
 export const thanksReplies = [

@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="NyayMitra AI legal triage assistant for common Indian legal issues." />
+  <meta name="description" content="LawMitra AI legal triage assistant for common Indian legal issues." />
 
-  <title>NyayMitra AI</title>
+  <title>LawMitra AI</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +66,12 @@
       overflow: hidden;
     }
 
+    body.is-landing {
+      height: auto;
+      min-height: 100vh;
+      overflow: auto;
+    }
+
     button,
     textarea {
       font: inherit;
@@ -79,6 +85,29 @@
       display: flex;
       height: 100vh;
       height: 100dvh;
+      inset: 0;
+      opacity: 1;
+      position: fixed;
+      transform: translateY(0) scale(1);
+      transition: opacity .55s ease, transform .65s cubic-bezier(.2, .8, .2, 1), filter .55s ease, visibility .55s ease;
+      visibility: visible;
+      z-index: 5;
+    }
+
+    body.is-landing .app {
+      filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(36px) scale(.985);
+      visibility: hidden;
+    }
+
+    body.is-chat .landing-page {
+      filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-28px) scale(.99);
+      visibility: hidden;
     }
 
     .sidebar {
@@ -87,6 +116,8 @@
       background: var(--card);
       border-right: 1px solid var(--border);
       flex-direction: column;
+      position: relative;
+      z-index: 1;
     }
 
     .sidebar-top {
@@ -163,6 +194,8 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      position: relative;
+      z-index: 1;
     }
 
     .topbar {
@@ -300,14 +333,6 @@
       flex-direction: column;
       gap: 22px;
       scroll-padding-bottom: 24px;
-    }
-
-    body.is-dashboard .chat-area {
-      padding: 0;
-    }
-
-    body.is-dashboard .chat-input-area {
-      display: none;
     }
 
     .welcome {
@@ -955,7 +980,6 @@
     }
 
     .response-lead,
-    .risk-banner,
     .response-section,
     .draft-details,
     .ai-suggestions {
@@ -976,47 +1000,9 @@
       padding-bottom: 18px;
     }
 
-    .response-lead p,
-    .risk-banner p {
+    .response-lead p {
       color: inherit;
       margin: 0;
-    }
-
-    .risk-banner {
-      align-items: flex-start;
-      background: rgba(180, 83, 9, .16);
-      border: 1px solid #c25a0a;
-      border-radius: 14px;
-      color: #fbbf24;
-      display: flex;
-      gap: 14px;
-      margin-bottom: 22px;
-      padding-top: 18px;
-      padding-bottom: 18px;
-    }
-
-    .risk-icon {
-      color: #f5b400;
-      flex: 0 0 auto;
-      line-height: 1.45;
-    }
-
-    .risk-label {
-      color: #f5b400;
-      display: inline-block;
-      font-weight: 800;
-      margin-right: 12px;
-      white-space: nowrap;
-    }
-
-    .risk-text {
-      color: #f5b400;
-      font-size: 18px;
-      line-height: 1.6;
-    }
-
-    .risk-text p {
-      display: inline;
     }
 
     .response-section {
@@ -1317,9 +1303,10 @@
     }
 
     .typing-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: rgba(18, 28, 47, .72);
+      border: 1px solid rgba(96, 165, 250, .14);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
       padding: 14px 16px;
       display: flex;
       align-items: center;
@@ -1346,6 +1333,738 @@
 
     .typing-dot:nth-child(3) {
       animation-delay: .4s;
+    }
+
+    .sidebar {
+      background: #0b1221;
+      border-right: 1px solid var(--border);
+      display: flex;
+      width: 330px;
+    }
+
+    .sidebar-top {
+      padding: 18px 18px 16px;
+    }
+
+    .new-chat-btn {
+      align-items: center;
+      display: flex;
+      font-size: 18px;
+      gap: 12px;
+      justify-content: flex-start;
+      min-height: 54px;
+      padding: 0 24px;
+    }
+
+    .sidebar-history {
+      border-top: 1px solid var(--border);
+      padding: 22px 18px;
+    }
+
+    .history-title {
+      color: #9aa8bd;
+      font-size: 14px;
+      letter-spacing: .08em;
+      margin: 0 0 22px;
+    }
+
+    .history-empty {
+      color: var(--text-muted);
+      font-size: 15px;
+      padding: 8px 0 28px 72px;
+    }
+
+    .history-item {
+      border-color: transparent;
+      color: #a8b3c7;
+      font-size: 13px;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      padding: 10px 12px;
+    }
+
+    .chat-history-item {
+      color: #e5edfa;
+      font-size: 14px;
+    }
+
+    .topbar {
+      background: #0f172a;
+      min-height: 58px;
+      position: static;
+    }
+
+    .bot-avatar {
+      background: #10244a;
+      color: var(--brand);
+      height: 20px;
+      width: 20px;
+    }
+
+    .bot-info h2 {
+      color: #e5edfa;
+      font-size: 18px;
+    }
+
+    .chat-area {
+      background: #0f172a;
+      gap: 22px;
+      padding: 32px 44px;
+    }
+
+    .welcome {
+      margin: auto;
+      max-width: 980px;
+    }
+
+    .chat-welcome-panel {
+      align-items: center;
+      animation: chatWelcomeIn .8s cubic-bezier(.2, .8, .2, 1) both;
+      background: rgba(18, 28, 47, .34);
+      border: 1px solid rgba(96, 165, 250, .12);
+      border-radius: 28px;
+      box-shadow: 0 24px 90px rgba(0, 0, 0, .18);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: min(640px, calc(100vh - 220px));
+      padding: 48px 34px;
+    }
+
+    .welcome-icon {
+      align-items: center;
+      animation: floatLogo 4.8s ease-in-out infinite;
+      background: linear-gradient(145deg, rgba(37, 99, 235, .24), rgba(91, 92, 246, .18));
+      border-radius: 20px;
+      box-shadow: 0 18px 60px rgba(59, 130, 246, .18);
+      color: var(--brand);
+      display: flex;
+      font-size: 44px;
+      height: 78px;
+      justify-content: center;
+      margin: 0 auto 34px;
+      width: 78px;
+    }
+
+    .welcome h1 {
+      color: #f8fafc;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 32px;
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .welcome p {
+      color: var(--text-muted);
+      font-size: 20px;
+      line-height: 1.5;
+      margin-bottom: 42px;
+      max-width: 720px;
+    }
+
+    .prompt-grid {
+  
+    display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 0 auto;
+      max-width: 840px;
+      width: 100%;
+    }
+
+    .prompt-grid button {
+      background: rgba(18, 28, 47, .74);
+      border: 1px solid rgba(96, 165, 250, .13);
+      border-radius: 14px;
+      color: #aeb9cc;
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1.4;
+      min-height: 58px;
+      padding: 14px 22px;
+      text-align: left;
+      transition: border-color .2s ease, color .2s ease, transform .2s ease, background .2s ease;
+    }
+
+    .prompt-grid button:hover,
+    .prompt-grid button:focus-visible {
+      border-color: var(--brand);
+      color: #f8fafc;
+      background: rgba(24, 38, 64, .88);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    @keyframes chatWelcomeIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatLogo {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .welcome-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .welcome-actions .section-action {
+      background: #121c2f;
+      text-decoration: none;
+    }
+
+    .welcome-section {
+      border-top: 1px solid var(--border);
+      padding: 34px 0;
+      text-align: left;
+    }
+
+    .welcome-section .section-row {
+      margin: 0 0 16px;
+    }
+
+    .welcome-section .section-row h2 {
+      color: #f8fafc;
+      font-size: 22px;
+    }
+
+    .catalog-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .catalog-card {
+      background: #121c2f;
+      border-color: var(--border);
+      min-height: 130px;
+      padding: 15px;
+    }
+
+    .catalog-card strong {
+      color: #f8fafc;
+    }
+
+    .contact-card,
+    .map-shell {
+      background: #121c2f;
+    }
+
+    .chat-input-area {
+      background: #0f172a;
+    }
+
+    .input-row {
+      background: #121c2f;
+      max-width: 980px;
+    }
+
+    .location-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 22px;
+      height: 40px;
+      width: 40px;
+    }
+
+    .location-btn:hover,
+    .location-btn:focus-visible {
+      color: var(--brand);
+      outline: none;
+    }
+
+    .response-lead {
+      background: #121c2f;
+      border: 1px solid var(--border);
+      color: #c8d5ea;
+    }
+
+    .landing-page {
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      opacity: 1;
+      overflow: hidden;
+      position: relative;
+      transform: translateY(0) scale(1);
+      transition: opacity .55s ease, transform .65s cubic-bezier(.2, .8, .2, 1), filter .55s ease, visibility .55s ease;
+      visibility: visible;
+      z-index: 4;
+    }
+
+    .landing-page::before,
+    .landing-page::after,
+    .app::before {
+      border-radius: 999px;
+      content: "";
+      filter: blur(64px);
+      opacity: .32;
+      pointer-events: none;
+      position: fixed;
+      z-index: 0;
+    }
+
+    .landing-page::before {
+      background: #2563eb;
+      height: 260px;
+      left: 8%;
+      top: 18%;
+      width: 260px;
+    }
+
+    .landing-page::after {
+      background: #5b5cf6;
+      bottom: 18%;
+      height: 300px;
+      right: 10%;
+      width: 300px;
+    }
+
+    .app::before {
+      background: #2563eb;
+      height: 260px;
+      right: 18%;
+      top: 38%;
+      width: 260px;
+    }
+
+    .view-loader {
+      align-items: center;
+      background: rgba(15, 23, 42, .62);
+      backdrop-filter: blur(20px);
+      display: flex;
+      inset: 0;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      position: fixed;
+      transition: opacity .28s ease, visibility .28s ease;
+      visibility: hidden;
+      z-index: 50;
+    }
+
+    body.is-transitioning .view-loader {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .view-loader span {
+      animation: loaderPulse 1s ease-in-out infinite;
+      background: rgba(18, 28, 47, .72);
+      border: 1px solid rgba(96, 165, 250, .34);
+      border-radius: 999px;
+      box-shadow: 0 18px 70px rgba(37, 99, 235, .22);
+      color: #dbeafe;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 14px 22px;
+    }
+
+    @keyframes loaderPulse {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: .82;
+      }
+
+      50% {
+        transform: translateY(-2px) scale(1.025);
+        opacity: 1;
+      }
+    }
+
+    .landing-nav {
+      align-items: center;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      height: 58px;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .landing-brand,
+    .landing-links {
+      align-items: center;
+      display: flex;
+    }
+
+    .landing-brand {
+      color: var(--brand);
+      font-size: 15px;
+      font-weight: 800;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .landing-links {
+      gap: 20px;
+    }
+
+    .landing-links a,
+    .landing-links button,
+    .landing-theme {
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .landing-links a:hover,
+    .landing-links button:hover,
+    .landing-theme:hover {
+      color: #f8fafc;
+    }
+
+    .landing-avatar {
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      border-radius: 999px;
+      height: 22px;
+      width: 22px;
+    }
+
+    .landing-hero,
+    .landing-section {
+      border-bottom: 1px solid rgba(34, 48, 73, .35);
+      padding: 96px 24px;
+      text-align: center;
+    }
+
+    .landing-hero {
+      align-items: center;
+      display: flex;
+      min-height: 660px;
+      padding-top: 120px;
+    }
+
+    .landing-section {
+      background: #111827;
+    }
+
+    .landing-section:nth-of-type(odd) {
+      background: #0f172a;
+    }
+
+    .landing-inner {
+      margin: 0 auto;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .landing-narrow {
+      max-width: 760px;
+    }
+
+    .landing-trust {
+      align-items: center;
+      background: #10244a;
+      border: 1px solid #1d3d73;
+      border-radius: 999px;
+      color: #60a5fa;
+      display: inline-flex;
+      font-size: 11px;
+      font-weight: 800;
+      gap: 7px;
+      margin-bottom: 24px;
+      padding: 5px 12px;
+    }
+
+    .landing-hero h1 {
+      color: #f8fafc;
+      font-size: clamp(48px, 6vw, 72px);
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    .landing-hero h1 span {
+      background: linear-gradient(90deg, #3b82f6, #5b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: block;
+    }
+
+    .landing-hero p,
+    .landing-subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.75;
+      margin: 0 auto 36px;
+      max-width: 640px;
+    }
+
+    .landing-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .landing-btn {
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      font-size: 13px;
+      font-weight: 800;
+      gap: 14px;
+      min-height: 52px;
+      padding: 0 30px;
+      text-decoration: none;
+    }
+
+    .landing-btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #08111f;
+      box-shadow: 0 14px 30px rgba(59, 130, 246, .28);
+    }
+
+    .landing-btn.secondary {
+      background: transparent;
+      color: #f8fafc;
+    }
+
+    .landing-section h2 {
+      color: #f8fafc;
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .landing-topic-grid,
+    .landing-step-grid,
+    .landing-testimonials {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 48px;
+      text-align: left;
+    }
+
+    .landing-topic-grid button,
+    .landing-testimonials article,
+    .landing-faq article {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #f8fafc;
+      padding: 24px;
+    }
+
+    .landing-topic-grid button {
+      cursor: pointer;
+      min-height: 150px;
+      text-align: left;
+    }
+
+    .landing-topic-grid button:hover,
+    .landing-topic-grid button:focus-visible {
+      border-color: var(--brand);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .landing-topic-grid span {
+      align-items: center;
+      background: #10244a;
+      border-radius: 8px;
+      color: var(--brand);
+      display: inline-flex;
+      height: 36px;
+      justify-content: center;
+      margin-bottom: 24px;
+      width: 36px;
+    }
+
+    .landing-topic-grid strong,
+    .landing-topic-grid small,
+    .landing-testimonials strong,
+    .landing-testimonials small {
+      display: block;
+    }
+
+    .landing-topic-grid strong {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .landing-topic-grid small,
+    .landing-step-grid p,
+    .landing-testimonials small,
+    .landing-faq p {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .landing-step-grid {
+      text-align: center;
+    }
+
+    .landing-step-grid article span {
+      align-items: center;
+      background: #10244a;
+      border: 10px solid #16233a;
+      border-radius: 999px;
+      color: var(--brand);
+      display: inline-flex;
+      font-size: 20px;
+      font-weight: 900;
+      height: 78px;
+      justify-content: center;
+      margin-bottom: 28px;
+      width: 78px;
+    }
+
+    .landing-step-grid h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .landing-voice {
+      align-items: center;
+      display: grid;
+      gap: 64px;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+      text-align: left;
+    }
+
+    .landing-voice h2 {
+      text-align: left;
+    }
+
+    .align-left {
+      margin-left: 0;
+      text-align: left;
+    }
+
+    .landing-window {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 150px;
+      overflow: hidden;
+      padding: 36px 28px 24px;
+      position: relative;
+    }
+
+    .landing-window-bar {
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 7px;
+      height: 34px;
+      left: 0;
+      padding-left: 18px;
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+
+    .landing-window-bar span {
+      border-radius: 999px;
+      height: 8px;
+      width: 8px;
+    }
+
+    .landing-window-bar span:nth-child(1) { background: #ef4444; }
+    .landing-window-bar span:nth-child(2) { background: #f59e0b; }
+    .landing-window-bar span:nth-child(3) { background: #22c55e; }
+
+    .landing-window i {
+      background: #1f2a3d;
+      border-radius: 4px;
+      display: block;
+      height: 12px;
+      margin: 14px 0;
+    }
+
+    .landing-window i:nth-of-type(1) { width: 72%; }
+    .landing-window i:nth-of-type(2) { width: 40%; }
+    .landing-window i:nth-of-type(3) { background: #1d4e9f; margin-left: 28%; width: 62%; }
+    .landing-window i:nth-of-type(4) { background: #1d4e9f; margin-left: 54%; width: 36%; }
+
+    .landing-checks {
+      display: grid;
+      gap: 18px;
+      list-style: none;
+      margin-top: 24px;
+    }
+
+    .landing-checks li {
+      color: #f8fafc;
+      font-size: 14px;
+      line-height: 1.6;
+      padding-left: 26px;
+      position: relative;
+    }
+
+    .landing-checks li::before {
+      color: var(--brand);
+      content: "✓";
+      font-weight: 900;
+      left: 0;
+      position: absolute;
+    }
+
+    .landing-testimonials article {
+      min-height: 230px;
+    }
+
+    .landing-testimonials span {
+      color: var(--brand);
+      display: block;
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .landing-testimonials p {
+      color: #f8fafc;
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .landing-faq {
+      max-width: 720px;
+    }
+
+    .landing-faq article {
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .landing-faq h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
     }
 
     @keyframes bounce {
@@ -1414,7 +2133,6 @@
       }
 
       .response-lead,
-      .risk-banner,
       .response-section,
       .draft-details,
       .ai-suggestions {
@@ -1423,8 +2141,7 @@
       }
 
       .ai-response p,
-      .ai-response li,
-      .risk-text {
+      .ai-response li {
         font-size: 16px;
       }
 
@@ -1432,6 +2149,7 @@
       .catalog-grid,
       .steps-grid,
       .testimonial-grid,
+      .prompt-grid,
       .contact-grid {
         grid-template-columns: 1fr;
       }
@@ -1471,39 +2189,247 @@
       .msg-user {
         max-width: 100%;
       }
+
+      .landing-nav {
+        padding: 0 16px;
+      }
+
+      .landing-links {
+        gap: 12px;
+      }
+
+      .landing-links a:nth-child(1),
+      .landing-links a:nth-child(3),
+      .landing-avatar {
+        display: none;
+      }
+
+      .landing-hero,
+      .landing-section {
+        padding: 72px 18px;
+      }
+
+      .landing-hero {
+        min-height: 620px;
+      }
+
+      .landing-hero h1 {
+        font-size: clamp(42px, 13vw, 58px);
+      }
+
+      .landing-actions,
+      .landing-topic-grid,
+      .landing-step-grid,
+      .landing-testimonials,
+      .landing-voice {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .landing-btn {
+        justify-content: center;
+      }
     }
   </style>
 </head>
 
-<body>
+<body class="is-landing">
+  <div class="landing-page">
+    <header class="landing-nav">
+      <a class="landing-brand" href="#landing-home" data-landing-link>
+        <span aria-hidden="true">♢</span>
+        <span>LawMitra AI</span>
+      </a>
+
+      <nav class="landing-links" aria-label="Landing navigation">
+        <a href="#landing-topics">Categories</a>
+        <button type="button" data-open-chat>Chat</button>
+        <a href="#landing-home">Dashboard</a>
+        <span class="landing-avatar" aria-hidden="true"></span>
+        <button class="landing-theme" id="landing-theme-btn" type="button" aria-label="Toggle dark theme">◐</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="landing-hero" id="landing-home">
+        <div class="landing-inner landing-narrow">
+          <div class="landing-trust">
+            <span aria-hidden="true">♢</span>
+            Trusted by thousands of citizens
+          </div>
+
+          <h1>
+            Understand Your Rights
+            <span>Before It's Too Late.</span>
+          </h1>
+
+          <p>
+            AI-powered guidance for everyday problems faced by students and common citizens.
+            Landlord disputes, cyber fraud, salary issues, and more.
+          </p>
+
+          <div class="landing-actions">
+            <button class="landing-btn primary" type="button" data-open-chat>
+              Start Free Chat
+              <span aria-hidden="true">→</span>
+            </button>
+            <a class="landing-btn secondary" href="#landing-topics">
+              Browse Topics
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section" id="landing-topics">
+        <div class="landing-inner">
+          <h2>Everyday Problems, Solved.</h2>
+          <p class="landing-subtitle">Select your issue and get immediate clarity on what the law says and what you can do next.</p>
+
+          <div class="landing-topic-grid">
+            <button type="button" data-prompt="I lost money in an online UPI or OTP scam">
+              <span aria-hidden="true">♢</span>
+              <strong>Cyber Fraud</strong>
+              <small>Online scams, UPI fraud, identity theft.</small>
+            </button>
+            <button type="button" data-prompt="My landlord is not returning my security deposit">
+              <span aria-hidden="true">⚖</span>
+              <strong>Landlord Disputes</strong>
+              <small>Deposit withheld, illegal eviction, harassment.</small>
+            </button>
+            <button type="button" data-prompt="My company is not paying salary or full and final dues">
+              <span aria-hidden="true">▤</span>
+              <strong>Salary Issues</strong>
+              <small>Unpaid dues, wrongful termination, PF issues.</small>
+            </button>
+            <button type="button" data-prompt="A seller is refusing refund for a defective product">
+              <span aria-hidden="true">✓</span>
+              <strong>Consumer Rights</strong>
+              <small>Defective products, false advertising, service denial.</small>
+            </button>
+            <button type="button" data-prompt="I have an exam, college, refund, or harassment issue as a student">
+              <span aria-hidden="true">♧</span>
+              <strong>Student Issues</strong>
+              <small>College fee refunds, exam disputes, harassment.</small>
+            </button>
+            <button type="button" data-prompt="I am facing neighbourhood nuisance, threats, or harassment">
+              <span aria-hidden="true">?</span>
+              <strong>General Harassment</strong>
+              <small>Neighborhood issues, nuisance, threat.</small>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section landing-steps">
+        <div class="landing-inner">
+          <h2>How LawMitra Helps You</h2>
+          <p class="landing-subtitle">Three simple steps from confusion to confidence.</p>
+
+          <div class="landing-step-grid">
+            <article>
+              <span>1</span>
+              <h3>Describe Problem</h3>
+              <p>Tell us what happened in plain English, Hindi, or Urdu using voice or text. No legal jargon required.</p>
+            </article>
+            <article>
+              <span>2</span>
+              <h3>Know Your Rights</h3>
+              <p>Get an instant, simple breakdown of the laws that protect you and your next step.</p>
+            </article>
+            <article>
+              <span>3</span>
+              <h3>Take Action</h3>
+              <p>Receive generated complaint drafts and direct contact info for relevant authorities.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="landing-inner landing-voice">
+          <div class="landing-window" aria-hidden="true">
+            <div class="landing-window-bar">
+              <span></span><span></span><span></span>
+            </div>
+            <i></i><i></i><i></i><i></i>
+          </div>
+
+          <div>
+            <h2>Multilingual & Voice Enabled</h2>
+            <p class="landing-subtitle align-left">Justice shouldn't be limited by language barriers or tech-savviness. Speak your mind naturally.</p>
+            <ul class="landing-checks">
+              <li>Supports English, Hindi, and Urdu.</li>
+              <li>Voice-to-text input so you don't have to type long paragraphs.</li>
+              <li>Plain language explanations with no confusing legalese.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="landing-inner">
+          <h2>Real People, Real Help.</h2>
+          <div class="landing-testimonials">
+            <article>
+              <span>”</span>
+              <p>My landlord refused to return my deposit. LawMitra AI gave me the exact legal section to quote in my email. I got my money back in 3 days.</p>
+              <strong>Rahul S.</strong>
+              <small>Student</small>
+            </article>
+            <article>
+              <span>”</span>
+              <p>I was scammed online. The app told me to call 1930 immediately and generated the police complaint draft. Very grateful.</p>
+              <strong>Priya M.</strong>
+              <small>Professional</small>
+            </article>
+            <article>
+              <span>”</span>
+              <p>I didn't know how to handle a labor dispute when my employer withheld my last paycheck. The step-by-step guidance was a lifesaver.</p>
+              <strong>Amit K.</strong>
+              <small>Software Engineer</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="landing-inner landing-faq">
+          <h2>Frequently Asked Questions</h2>
+          <article>
+            <h3>Is this legal advice?</h3>
+            <p>No. LawMitra AI provides informational guidance based on existing laws to help you understand your rights and options. It does not replace a qualified lawyer.</p>
+          </article>
+          <article>
+            <h3>Is my data secure?</h3>
+            <p>Your issue details stay in your browser session unless you choose to share them with an authority or professional.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="view-loader" aria-hidden="true">
+    <span>Preparing your secure chat...</span>
+  </div>
+
   <div class="app">
     <aside class="sidebar" aria-label="Legal case shortcuts">
       <div class="sidebar-top">
-        <div class="logo">
-          <span aria-hidden="true">⚖️</span>
-          <span>NyayMitra AI</span>
-        </div>
-
         <button class="new-chat-btn" id="new-chat-btn" type="button">
           + New Chat
         </button>
       </div>
 
       <div class="sidebar-history">
-        <div class="history-title">Case Library</div>
+        <div class="history-title">History</div>
+        <div id="chat-history-list"></div>
+
+        <div class="history-title">All legal cases</div>
         <div id="case-library-list"></div>
-
-        <div class="history-title">Common Matters</div>
-
-        <button class="history-item" type="button" data-prompt="My employer has not paid salary for two months">
-          Salary dispute
-        </button>
-        <button class="history-item" type="button" data-prompt="The seller is refusing refund for a defective product">
-          Consumer refund
-        </button>
-        <button class="history-item" type="button" data-prompt="Police are refusing to take my complaint">
-          Police complaint refusal
-        </button>
       </div>
     </aside>
 
@@ -1521,16 +2447,15 @@
         </div>
 
         <div class="topbar-actions">
-          <a class="topbar-link" href="#topics">
-            Categories
+          <a class="topbar-link" href="#case-catalog-grid">
+            All Cases
           </a>
-          <button class="topbar-link" type="button" data-prompt="Tell me what happened and help me understand my rights">
-            Chat
-          </button>
-          <a class="primary-small" href="#dashboard">
+          <button class="topbar-link" type="button" data-landing-link>
             Dashboard
-          </a>
-          <div class="info-pill">General legal information</div>
+          </button>
+          <button class="topbar-link" id="topbar-location-btn" type="button">
+            Current Location
+          </button>
           <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark theme" aria-pressed="true">
             ◐
           </button>
@@ -1539,181 +2464,49 @@
 
       <section class="chat-area" id="chat-messages" aria-live="polite">
         <div class="welcome" id="chat-welcome">
-          <section class="dashboard-section is-hero" id="dashboard">
-            <div class="dashboard-inner dashboard-narrow">
-              <div class="trust-pill">
-                <span aria-hidden="true">♢</span>
-                Trusted by thousands of citizens
-              </div>
+          <section class="chat-welcome-panel">
+            <div class="welcome-icon" aria-hidden="true">⚖</div>
 
-              <h1>
-                Understand Your Rights
-                <span>Before It's Too Late.</span>
-              </h1>
+            <h1>How can LawMitra help?</h1>
+            <p>Describe your problem in plain language — Hindi or English.</p>
 
-              <p>
-                AI-powered guidance for everyday problems faced by students and common citizens.
-                Landlord disputes, cyber fraud, salary issues, and more.
-              </p>
+            <div class="prompt-grid" aria-label="Quick chat prompts">
+              <button type="button" data-prompt="My landlord is forcing me to leave at night">
+                My landlord is forcing me to leave at night
+              </button>
+              <button type="button" data-prompt="I've been scammed online and lost money">
+                I've been scammed online and lost money
+              </button>
+              <button type="button" data-prompt="My employer hasn't paid my salary this month">
+                My employer hasn't paid my salary this month
+              </button>
+              <button type="button" data-prompt="I got a wrong product and the seller is refusing to refund">
+                I got a wrong product and the seller is refusing to refund
+              </button>
+            </div>
 
-              <div class="hero-actions">
-                <button class="hero-btn primary" type="button" data-prompt="Tell me what happened and help me understand my rights">
-                  Start Free Chat
-                  <span aria-hidden="true">→</span>
-                </button>
-                <a class="hero-btn secondary" href="#topics">
-                  Browse Topics
-                </a>
-              </div>
+            <div class="welcome-actions">
+              <button class="section-action" id="current-location-btn" type="button">
+                Use current location
+              </button>
+              <a class="section-action" href="#case-catalog-grid">
+                Browse all legal cases
+              </a>
             </div>
           </section>
 
-          <section class="dashboard-section" id="topics">
-            <div class="dashboard-inner">
-              <h2 class="dashboard-title">Everyday Problems, Solved.</h2>
-              <p class="dashboard-kicker">
-                Select your issue and get immediate clarity on what the law says and what you can do next.
-              </p>
-
-              <div class="quick-grid">
-                <button class="quick-card" type="button" data-prompt="I lost money in an online UPI or OTP scam">
-                  <span class="card-icon" aria-hidden="true">♢</span>
-                  <h3>Cyber Fraud</h3>
-                  <p>Online scams, UPI fraud, identity theft.</p>
-                </button>
-
-                <button class="quick-card" type="button" data-prompt="My landlord is not returning my security deposit">
-                  <span class="card-icon" aria-hidden="true">⚖</span>
-                  <h3>Landlord Disputes</h3>
-                  <p>Deposit withheld, illegal eviction, harassment.</p>
-                </button>
-
-                <button class="quick-card" type="button" data-prompt="My company is not paying salary or full and final dues">
-                  <span class="card-icon" aria-hidden="true">▤</span>
-                  <h3>Salary Issues</h3>
-                  <p>Unpaid dues, wrongful termination, PF issues.</p>
-                </button>
-
-                <button class="quick-card" type="button" data-prompt="A seller is refusing refund for a defective product">
-                  <span class="card-icon" aria-hidden="true">✓</span>
-                  <h3>Consumer Rights</h3>
-                  <p>Defective products, false advertising, service denial.</p>
-                </button>
-
-                <button class="quick-card" type="button" data-prompt="I have an exam, college, refund, or harassment issue as a student">
-                  <span class="card-icon" aria-hidden="true">♧</span>
-                  <h3>Student Issues</h3>
-                  <p>College fee refunds, exam disputes, harassment.</p>
-                </button>
-
-                <button class="quick-card" type="button" data-prompt="I am facing neighbourhood nuisance, threats, or harassment">
-                  <span class="card-icon" aria-hidden="true">?</span>
-                  <h3>General Harassment</h3>
-                  <p>Neighborhood issues, nuisance, threat.</p>
-                </button>
+          <section class="welcome-section">
+            <div class="section-row">
+              <div>
+                <h2>All legal cases</h2>
+                <p>Pick a case type to start a guided chat with sanctions, rights, evidence, contacts, and drafts.</p>
               </div>
             </div>
+
+            <div class="catalog-grid" id="case-catalog-grid"></div>
           </section>
 
-          <section class="dashboard-section">
-            <div class="dashboard-inner">
-              <h2 class="dashboard-title">How LawMitra Helps You</h2>
-              <p class="dashboard-kicker">Three simple steps from confusion to confidence.</p>
-
-              <div class="steps-grid">
-                <article class="step-card">
-                  <span class="step-number">1</span>
-                  <h3>Describe Problem</h3>
-                  <p>Tell us what happened in plain English, Hindi, or Urdu using voice or text. No legal jargon required.</p>
-                </article>
-
-                <article class="step-card">
-                  <span class="step-number">2</span>
-                  <h3>Know Your Rights</h3>
-                  <p>Get an instant, simple breakdown of the laws that protect you and your risk level.</p>
-                </article>
-
-                <article class="step-card">
-                  <span class="step-number">3</span>
-                  <h3>Take Action</h3>
-                  <p>Receive generated complaint drafts and direct contact info for relevant authorities.</p>
-                </article>
-              </div>
-            </div>
-          </section>
-
-          <section class="dashboard-section">
-            <div class="dashboard-inner voice-layout">
-              <div class="voice-window" aria-hidden="true">
-                <div class="voice-toolbar">
-                  <span class="voice-dot red"></span>
-                  <span class="voice-dot yellow"></span>
-                  <span class="voice-dot green"></span>
-                </div>
-                <div class="voice-chat-line">
-                  <span class="voice-avatar"></span>
-                  <span class="voice-bubble long"></span>
-                </div>
-                <div class="voice-chat-line">
-                  <span class="voice-bubble short"></span>
-                </div>
-                <div class="voice-chat-line">
-                  <span class="voice-bubble long blue"></span>
-                </div>
-                <div class="voice-chat-line">
-                  <span class="voice-bubble short blue"></span>
-                  <span class="voice-avatar"></span>
-                </div>
-              </div>
-
-              <div class="voice-copy">
-                <h2 class="dashboard-title">Multilingual & Voice Enabled</h2>
-                <p>
-                  Justice shouldn't be limited by language barriers or tech-savviness.
-                  Speak your mind naturally.
-                </p>
-
-                <ul class="check-list">
-                  <li>Supports English, Hindi, and Urdu.</li>
-                  <li>Voice-to-text input so you don't have to type long paragraphs.</li>
-                  <li>Plain language explanations with no confusing legalese.</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <section class="dashboard-section">
-            <div class="dashboard-inner">
-              <h2 class="dashboard-title">Real People, Real Help.</h2>
-              <p class="dashboard-kicker"></p>
-
-              <div class="testimonial-grid">
-                <article class="testimonial-card">
-                  <span class="quote-mark">”</span>
-                  <p>My landlord refused to return my ₹40k deposit. LawMitra AI gave me the exact legal section to quote in my email. I got my money back in 3 days.</p>
-                  <strong>Rahul S.</strong>
-                  <small>Student</small>
-                </article>
-
-                <article class="testimonial-card">
-                  <span class="quote-mark">”</span>
-                  <p>I was scammed online. The app told me to call 1930 immediately and generated the police complaint draft. Very grateful.</p>
-                  <strong>Priya M.</strong>
-                  <small>Professional</small>
-                </article>
-
-                <article class="testimonial-card">
-                  <span class="quote-mark">”</span>
-                  <p>I didn't know how to handle a labor dispute when my employer withheld my last paycheck. The step-by-step guidance was a lifesaver.</p>
-                  <strong>Amit K.</strong>
-                  <small>Software Engineer</small>
-                </article>
-              </div>
-            </div>
-          </section>
-
-          <section class="dashboard-section is-help">
-            <div class="dashboard-inner">
+          <section class="welcome-section is-help" id="nearby-help">
               <div class="section-row">
                 <div>
                   <h2>Nearby help</h2>
@@ -1741,31 +2534,6 @@
                   ></div>
                 </div>
               </div>
-            </div>
-          </section>
-
-          <section class="dashboard-section">
-            <div class="dashboard-inner">
-              <h2 class="dashboard-title">Frequently Asked Questions</h2>
-              <p class="dashboard-kicker"></p>
-
-              <div class="faq-list">
-                <article class="faq-card">
-                  <h3>Is this legal advice?</h3>
-                  <p>No. LawMitra AI provides informational guidance based on existing laws to help you understand your rights and options. It does not replace a qualified lawyer.</p>
-                </article>
-
-                <article class="faq-card">
-                  <h3>Is my data secure?</h3>
-                  <p>Your issue details stay in your browser session unless you choose to share them with an authority or professional.</p>
-                </article>
-
-                <article class="faq-card">
-                  <h3>Can I use this in Hindi?</h3>
-                  <p>Yes. You can describe your issue naturally in English, Hindi, or Urdu and still receive structured guidance.</p>
-                </article>
-              </div>
-            </div>
           </section>
         </div>
       </section>
@@ -1779,6 +2547,10 @@
             rows="1"
             autocomplete="off"
           ></textarea>
+
+          <button class="location-btn" id="footer-location-btn" type="button" aria-label="Use current location">
+            ⌖
+          </button>
 
           <button class="send-btn" id="send-btn" type="button" aria-label="Send message">
             ➤

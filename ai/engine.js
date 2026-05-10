@@ -56,34 +56,74 @@ export function generateAIResponse(message) {
 
   saveMessage("user", cleanedMessage);
 
-  const intent = detectIntent(cleanedMessage);
-  const response = buildResponse(cleanedMessage, intent);
+  const classification = detectIntent(cleanedMessage);
+
+  logClassification(classification);
+
+  const response = buildResponse(cleanedMessage, classification);
 
   saveMessage("assistant", response.text);
 
   return response;
 }
 
-function buildResponse(message, intent) {
+function buildResponse(message, classification) {
 
-  if (intent === "greeting") {
+  const intent = classification.intent || "general";
+
+  if (classification.responseType === "greeting") {
     return {
-      text: `${randomItem(greetings)}\n\nYou can describe your issue, or ask me to show legal cases with sanctions.`,
-      suggestions: buildSuggestions()
+      text: randomItem(greetings),
+      suggestions: [
+        "I lost money in an online scam",
+        "My landlord is not returning my deposit",
+        "Draft a complaint for my issue",
+        "Show nearby legal help"
+      ]
     };
   }
 
-  if (intent === "thanks") {
+  if (classification.responseType === "thanks") {
     return {
       text: randomItem(thanksReplies),
       suggestions: buildSuggestions()
     };
   }
 
-  if (intent === "bye") {
+  if (classification.responseType === "bye") {
     return {
       text: randomItem(byeReplies),
       suggestions: []
+    };
+  }
+
+  if (classification.responseType === "fallback") {
+    if (isBroadLibraryRequest(message)) {
+      return {
+        text: formatCaseLibrary(LEGAL_CASES),
+        suggestions: buildLibrarySuggestions()
+      };
+    }
+
+    if (detectFocus(message) === "help") {
+      return {
+        text: formatNearbyHelpResponse(),
+        suggestions: [
+          "Show legal aid map",
+          "Show cyber crime contact",
+          "Draft an email for my issue"
+        ]
+      };
+    }
+
+    return {
+      text: responses.lowConfidence || responses.general,
+      suggestions: [
+        "I lost money in an online scam",
+        "My employer has not paid my salary",
+        "My landlord is forcing me to leave",
+        "A seller is refusing my refund"
+      ]
     };
   }
 
@@ -163,6 +203,18 @@ function buildResponse(message, intent) {
     text: responses.general,
     suggestions: buildSuggestions()
   };
+}
+
+function logClassification(classification) {
+
+  console.info("[LawMitra AI classification]", {
+    normalizedInput: classification.normalizedText,
+    detectedIntent: classification.intent,
+    confidenceScore: classification.confidence,
+    selectedResponseType: classification.responseType,
+    matchedKeywords: classification.matchedKeywords,
+    ambiguous: Boolean(classification.ambiguous)
+  });
 }
 
 function buildContext(message) {

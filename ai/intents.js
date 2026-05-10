@@ -341,52 +341,243 @@ export const LEGAL_CATEGORIES = {
   ]
 };
 
-export function detectIntent(message) {
+const GREETING_PATTERNS = [
+  /^hi$/,
+  /^hello$/,
+  /^hey$/,
+  /^yo$/,
+  /^sup$/,
+  /^salam$/,
+  /^assalamualaikum$/,
+  /^as-salamu alaykum$/,
+  /^good morning$/,
+  /^good afternoon$/,
+  /^good evening$/,
+  /^good night$/
+];
 
-  const text = message.toLowerCase().trim();
+const THANKS_PATTERN = /\b(thanks|thank you|thx|appreciate it)\b/;
+const BYE_PATTERN = /\b(bye|goodbye|see you|take care)\b/;
+const MIN_CONFIDENCE = 2;
+const AMBIGUITY_MARGIN = 1;
 
-  // greetings
+const STRONG_CATEGORY_KEYWORDS = {
+  cyber_fraud: [
+    "otp",
+    "scam",
+    "hacked",
+    "upi",
+    "phishing",
+    "fraud",
+    "money deducted",
+    "unauthorized transaction"
+  ],
+  workplace: [
+    "salary",
+    "employer",
+    "unpaid",
+    "pf",
+    "fired",
+    "termination",
+    "company"
+  ],
+  landlord: [
+    "landlord",
+    "rent",
+    "deposit",
+    "eviction",
+    "tenant"
+  ],
+  medical: [
+    "hospital",
+    "treatment",
+    "doctor",
+    "surgery",
+    "diagnosis",
+    "medical negligence"
+  ],
+  consumer: [
+    "refund",
+    "product",
+    "defective",
+    "warranty",
+    "seller",
+    "service denial"
+  ],
+  police: [
+    "police",
+    "fir",
+    "complaint refused",
+    "assault",
+    "threat"
+  ],
+  student: [
+    "college",
+    "school",
+    "exam",
+    "fees",
+    "university",
+    "ragging"
+  ]
+};
 
-  if (/^(hi|hello|hey|yo|salam)\b/.test(text)) {
-    return "greeting";
-  }
+export function normalizeInput(value) {
 
-  // thanks
+  return String(value || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[’']/g, "'")
+    .replace(/[^a-z0-9\s'-]/g, " ")
+    .replace(/([a-z])\1{2,}/g, "$1")
+    .replace(/\s+/g, " ");
+}
 
-  if (/(thanks|thank you)/.test(text)) {
-    return "thanks";
-  }
+export function detectGreeting(normalizedText) {
 
-  // bye
+  const compactText = normalizedText.replace(/\s+/g, " ").trim();
 
-  if (/(bye|goodbye)/.test(text)) {
-    return "bye";
-  }
+  return GREETING_PATTERNS.some((pattern) => pattern.test(compactText));
+}
 
-  // category scoring
+export function confidenceScoring(normalizedText) {
 
-  let bestMatch = "general";
-
-  let highestScore = 0;
-
-  for (const category in LEGAL_CATEGORIES) {
-
+  const scores = Object.entries(LEGAL_CATEGORIES).map(([category, keywords]) => {
+    const strongKeywords = STRONG_CATEGORY_KEYWORDS[category] || [];
+    const matchedKeywords = [];
     let score = 0;
 
-    LEGAL_CATEGORIES[category].forEach(keyword => {
-
-      if (text.includes(keyword)) {
-        score++;
+    strongKeywords.forEach((keyword) => {
+      if (hasKeyword(normalizedText, keyword)) {
+        score += 2;
+        matchedKeywords.push(keyword);
       }
     });
 
-    if (score > highestScore) {
+    keywords.forEach((keyword) => {
+      if (hasKeyword(normalizedText, keyword) && !matchedKeywords.includes(keyword)) {
+        score += keyword.includes(" ") ? 2 : 1;
+        matchedKeywords.push(keyword);
+      }
+    });
 
-      highestScore = score;
+    return {
+      category,
+      confidence: score,
+      matchedKeywords
+    };
+  })
+    .filter((result) => result.confidence > 0)
+    .sort((a, b) => b.confidence - a.confidence);
 
-      bestMatch = category;
-    }
+  const best = scores[0] || {
+    category: "general",
+    confidence: 0,
+    matchedKeywords: []
+  };
+  const second = scores[1];
+  const ambiguous = Boolean(
+    second &&
+    best.confidence - second.confidence <= AMBIGUITY_MARGIN &&
+    best.confidence < 4
+  );
+
+  return {
+    ...best,
+    ambiguous,
+    allScores: scores
+  };
+}
+
+export function fallbackResponse(normalizedText = "") {
+
+  return {
+    type: "fallback",
+    intent: "general",
+    confidence: 0,
+    normalizedText,
+    matchedKeywords: [],
+    responseType: "fallback"
+  };
+}
+
+export function detectIntent(message) {
+
+  const normalizedText = normalizeInput(message);
+
+  if (!normalizedText) {
+    return fallbackResponse(normalizedText);
   }
 
-  return bestMatch;
+  if (detectGreeting(normalizedText)) {
+    return {
+      type: "greeting",
+      intent: "greeting",
+      confidence: 10,
+      normalizedText,
+      matchedKeywords: [normalizedText],
+      responseType: "greeting"
+    };
+  }
+
+  if (THANKS_PATTERN.test(normalizedText)) {
+    return {
+      type: "thanks",
+      intent: "thanks",
+      confidence: 10,
+      normalizedText,
+      matchedKeywords: [],
+      responseType: "thanks"
+    };
+  }
+
+  if (BYE_PATTERN.test(normalizedText)) {
+    return {
+      type: "bye",
+      intent: "bye",
+      confidence: 10,
+      normalizedText,
+      matchedKeywords: [],
+      responseType: "bye"
+    };
+  }
+
+  const scored = confidenceScoring(normalizedText);
+
+  if (scored.confidence < MIN_CONFIDENCE || scored.ambiguous) {
+    return {
+      ...fallbackResponse(normalizedText),
+      confidence: scored.confidence,
+      matchedKeywords: scored.matchedKeywords,
+      allScores: scored.allScores,
+      ambiguous: scored.ambiguous
+    };
+  }
+
+  return {
+    type: "legal",
+    intent: scored.category,
+    confidence: scored.confidence,
+    normalizedText,
+    matchedKeywords: scored.matchedKeywords,
+    allScores: scored.allScores,
+    responseType: "legal"
+  };
+}
+
+function hasKeyword(text, keyword) {
+
+  const normalizedKeyword = normalizeInput(keyword);
+
+  if (!normalizedKeyword) return false;
+
+  if (normalizedKeyword.includes(" ")) {
+    return text.includes(normalizedKeyword);
+  }
+
+  return new RegExp(`\\b${escapeRegExp(normalizedKeyword)}\\b`).test(text);
+}
+
+function escapeRegExp(value) {
+
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
