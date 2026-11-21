@@ -1,273 +1,137 @@
-You are a senior full-stack debugging engineer working on the LawMitra AI project.
+# LawMitra AI
 
-Your task is to FIX and IMPROVE the existing application behavior without breaking the current UI.
+LawMitra AI is a responsive, browser-based Indian legal-guidance project. It helps users describe a common legal or civic issue in simple language, identifies the closest curated case type, and shows practical next steps, evidence to preserve, possible escalation routes, official verification links, and complaint drafts.
 
-====================================================
-PROBLEM 1 — HOME PAGE CHAT TRANSITION
-====================================================
+> LawMitra AI provides general legal information only. It is not a lawyer, does not create an advocate-client relationship, and must not be used as a substitute for professional legal advice or emergency services.
 
-Current behavior:
-When clicking “Start Free Chat” on the landing page, the app directly switches to the chat page abruptly.
+## Features
 
-Required behavior:
-I want the chat experience to feel modern and premium like ChatGPT / Perplexity / Claude.
+- **43 curated case patterns across 38 categories** for common Indian legal and civic questions.
+- **Confidence-based case routing** that normalises input, recognises greetings, and asks for clarification instead of guessing when the match is weak or ambiguous.
+- **Structured case guidance** with rights/remedies, evidence checklists, immediate actions, escalation options, contacts, map searches, and complaint drafts.
+- **Urgent-safety escalation** for immediate danger, violence, assault, threats, stalking, blackmail, and self-harm indicators; the response prioritises calling **112**.
+- **Official verification links** to appropriate sources such as India Code, NALSA, the National Cyber Crime Reporting Portal, RBI, MCA, Passport Seva, ECI, IP India, and Income Tax e-Filing.
+- **Optional State/UT context** to remind users that local procedure, forms, and authorities may differ.
+- **Mobile-ready interface** with a collapsible sidebar; the **All Cases** action reliably reveals and scrolls to the catalogue on phones.
+- **Opt-in chat history** with browser-local persistence only after an affirmative consent choice.
+- **Privacy-safe coverage-gap export** for reviewing unclassified-query patterns without keeping raw query text.
+- **Development-only local catalogue import/export** for vetted JSON entries in the current browser.
 
-Fix requirements:
+## Coverage
 
-1. The transition from landing page → chat page must be smooth and animated.
-2. The landing page should fade out and the chat UI should slide/fade in.
-3. The chat page should initially show:
-   - centered welcome area
-   - large AI logo/icon
-   - suggested prompts
-   - smooth entrance animation
-4. Add:
-   - glassmorphism
-   - floating gradients
-   - smooth motion
-   - modern AI SaaS feel
-5. Preserve mobile responsiveness.
-6. Improve spacing and visual hierarchy.
-7. Add subtle loading transition before chat appears.
-8. Do NOT abruptly hide/show pages using simple display:none logic.
-9. Replace current page switching logic with animated state-based transitions.
+The library is designed for frequent Indian legal and civic issues, including:
 
-The final experience should feel:
-- premium,
-- modern,
-- startup-quality,
-- emotionally calming.
+- Accident and compensation, banking, cheque/debt, consumer, contract, criminal procedure, cyber fraud, and defamation
+- Family/relationship, landlord/tenant, property/inheritance, housing/RERA, workplace, student, medical, insurance, and senior-citizen matters
+- Tax, traffic, passport, immigration, business compliance, insolvency, arbitration/mediation, utilities, telecom, and intellectual property
+- RTI/public records, public services, civic/environmental issues, privacy/data misuse, rights/discrimination, disability rights, child welfare, elections, and government/service matters
 
-====================================================
-PROBLEM 2 — BAD INTENT DETECTION
-====================================================
+This is broad common-issue coverage, not a guarantee to cover every law, court decision, fact pattern, or State/UT-specific procedure.
 
-Current issue:
-Simple greetings like:
-- “hiii”
-- “hello”
-- “heyyy”
-- “yo”
-- “sup”
+## Technology
 
-incorrectly trigger serious legal issue responses like:
-- medical negligence
-- high risk warnings
-- legal escalation
+| Area | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, vanilla JavaScript ES modules |
+| UI | Responsive custom CSS, browser-native controls, Google DM Sans font |
+| Routing | Curated case data, keyword scoring, confidence checks, safe fallback |
+| Local data | `sessionStorage`, `localStorage`, and cookies only when history is enabled |
+| Tests | Node.js built-in assertion tests |
+| Build | No package manager, framework, or build step required |
 
-This is a major AI routing bug.
+## Run locally
 
-====================================================
-FIX THE AI MESSAGE CLASSIFICATION SYSTEM
-====================================================
+The app uses ES modules, so serve the project through HTTP rather than opening `index.html` directly.
 
-The AI currently over-detects legal categories.
+```bash
+python -m http.server 8080
+```
 
-Implement a proper intent classification pipeline.
+Then open <http://localhost:8080>.
 
-====================================================
-REQUIRED FIXES
-====================================================
+No npm installation or production build command is required.
 
-1. NORMALIZE USER INPUT
+## Testing
 
-Before classification:
-- lowercase text
-- trim spaces
-- remove repeated characters
+Run the focused test suite from the project root:
 
-Examples:
-"hiii" → "hi"
-"heyyyy" → "hey"
-"helloooo" → "hello"
+```bash
+node tests/history.test.mjs
+node tests/intents.test.mjs
+node tests/platform-safety.test.mjs
+```
 
-====================================================
-2. CREATE GREETING DETECTION
-====================================================
+Optional syntax checks:
 
-Detect greetings BEFORE legal classification.
+```bash
+node --check app.js
+node --check ai/engine.js
+node --check ai/intents.js
+node --check ai/cases.js
+```
 
-Greeting examples:
-- hi
-- hello
-- hey
-- hiii
-- yo
-- good morning
-- good evening
-- sup
-- salam
-- assalamualaikum
+## Privacy and history consent
 
-If greeting detected:
-Return ONLY friendly greeting UI.
+Chat history is disabled by default.
 
-Example response:
+- **Save My History (YES):** stores `chat_history_consent=yes` and a random UUID in persistent cookies. Conversation content is stored in `localStorage` under a UUID-based key, on that browser only.
+- **Not Now (NO):** does not create a persistent NO preference or persistent browser ID. It only closes the dialog for the current page; the prompt returns after refresh or a later visit.
+- **Stop saving history:** removes the consent and browser-ID cookies.
+- **Delete all saved history:** deletes saved conversations for the current browser ID.
 
-“Hi there 😊
-What do you need help with?
+The State/UT setting is session-only. Coverage-gap export stores only routing signals such as confidence and matched keywords, never the raw user message.
 
-You can:
-• describe your issue
-• upload a suspicious screenshot
-• ask about scams
-• generate complaint drafts”
+## Official sources and safety
 
-DO NOT:
-- trigger risk analysis
-- trigger legal templates
-- show sanctions
-- show emergency escalation
-- show complaint drafts
-- show legal issue categories
+Responses include official verification links where applicable. Users should verify deadlines and procedures with the relevant authority, especially because local procedure can differ between States and Union Territories.
 
-====================================================
-3. ADD CONFIDENCE-BASED CLASSIFICATION
-====================================================
+For immediate danger or violence, call **112**. For cyber financial fraud, use the National Cyber Crime Reporting Portal and act quickly; LawMitra AI should not delay emergency reporting.
 
-Do not classify a message into legal categories unless confidence is high.
+## Content management
 
-Bad behavior:
-"hiii" → medical negligence
+The **History & privacy** panel is highlighted in blue so it is clearly separate from chat suggestions. It contains the history controls, State/UT selector, coverage-gap export, and a local catalogue tool.
 
-Correct behavior:
-"hiii" → greeting
+The catalogue tool is for development only:
 
-If confidence is LOW:
-Ask follow-up question instead of hallucinating legal category.
+- It imports/exports vetted JSON case entries in the current browser.
+- It has no authentication, shared database, approval process, or audit trail.
+- Do not treat it as a public production admin panel.
 
-Example:
+A production content workflow requires an authenticated backend, role-based access, legal/editor review, audit logs, source-review dates, versioned publishing, and a secure database.
 
-“I’m not fully sure what issue you’re facing yet.
-Could you explain your situation in a little more detail?”
+## Project structure
 
-====================================================
-4. IMPROVE CATEGORY DETECTION
-====================================================
+```text
+Law_mitra.AI/
+├── index.html                  # Landing page, chat UI, and embedded CSS
+├── app.js                      # UI events, chat flow, history/settings controls
+├── ai/
+│   ├── engine.js               # Response pipeline and safety routing
+│   ├── intents.js              # Input normalisation and confidence scoring
+│   ├── cases.js                # Curated case patterns and local catalogue support
+│   ├── responses.js            # Structured guidance and complaint drafts
+│   ├── help.js                 # Helplines, maps, and official sources
+│   ├── history.js              # Consent and browser-local saved history
+│   ├── jurisdiction.js         # Session-only State/UT setting
+│   ├── coverage.js             # Privacy-safe coverage-gap export
+│   └── memory.js               # Short-term conversation context
+├── tests/                      # History, intent, and safety tests
+├── docs/                       # Project documentation PDF and HTML source
+├── LICENSE                     # MIT licence
+└── README.md                   # Project guide
+```
 
-Only trigger categories when clear keywords exist.
+## Documentation
 
-Examples:
+The detailed academic report is available at:
 
-Cyber Fraud:
-- otp
-- scam
-- hacked
-- upi
-- phishing
-- fraud
-- money deducted
+- [Project documentation PDF](docs/LawMitra-AI-Project-Documentation.pdf)
+- [Project documentation HTML source](docs/LawMitra-AI-Project-Documentation.html)
 
-Salary Issues:
-- salary
-- employer
-- unpaid
-- PF
-- fired
+## Limitations and next steps
 
-Landlord:
-- landlord
-- rent
-- deposit
-- eviction
+This project is suitable for an academic submission, demonstration, or controlled prototype. Before public deployment, add an authenticated backend, lawyer/editor content review, State/UT-specific source management, security and privacy review, rate limiting, audit logs, and a regularly maintained legal-content process.
 
-Medical:
-- hospital
-- treatment
-- doctor
-- surgery
-- diagnosis
+## Licence
 
-====================================================
-5. ADD SAFE FALLBACK RESPONSE
-====================================================
-
-If no category matches:
-Return calm conversational response instead of hallucinating.
-
-Example:
-
-“I’d like to understand your issue better.
-Can you explain what happened?”
-
-====================================================
-6. REFACTOR THE AI ENGINE
-====================================================
-
-Refactor:
-- ai/engine.js
-- ai/intents.js
-- ai/greetings.js
-- ai/responses.js
-
-Create clean architecture:
-
-1. normalizeInput()
-2. detectGreeting()
-3. detectIntent()
-4. confidenceScoring()
-5. fallbackResponse()
-
-====================================================
-7. ADD DEBUG LOGGING
-====================================================
-
-Console log:
-- normalized input
-- detected intent
-- confidence score
-- selected response type
-
-This helps debugging.
-
-====================================================
-8. UI IMPROVEMENTS
-====================================================
-
-Improve AI response cards:
-- spacing
-- typography
-- section hierarchy
-- risk banners
-- loading animation
-
-Make responses feel:
-- less robotic
-- more conversational
-- more premium
-
-====================================================
-9. IMPORTANT
-====================================================
-
-DO NOT break:
-- current project structure
-- existing chat functionality
-- complaint generation
-- category cards
-- mobile responsiveness
-
-Only improve and fix.
-
-====================================================
-FINAL GOAL
-====================================================
-
-The AI should behave intelligently and naturally.
-
-Greetings should feel human.
-
-Legal analysis should ONLY happen when user actually describes a legal/civic issue.
-
-The app should feel like:
-- a real AI startup,
-- emotionally intelligent,
-- polished,
-- modern,
-- and production-ready.
-
-Return:
-- all updated files
-- complete replacement code
-- clean architecture
-- comments explaining major fixes.
+This project is released under the [MIT License](LICENSE).

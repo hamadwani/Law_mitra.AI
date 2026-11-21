@@ -2,7 +2,8 @@ import { LEGAL_CASES } from "./cases.js";
 import {
   createMapSearchUrl,
   getHelpContactsForCase,
-  getMapOptionsForCase
+  getMapOptionsForCase,
+  getOfficialSourcesForCase
 } from "./help.js";
 
 export const responses = {
@@ -24,7 +25,7 @@ For example, tell me:
 - who is involved
 - whether money, documents, threats, rent, salary, police, or a product/service is involved`,
 
-  emergency: `If someone is in immediate danger, call emergency services or go to the nearest police station first.
+  emergency: `If someone is in immediate danger, call **112** or go to the nearest police station first.
 
 After safety is handled, share:
 - what happened
@@ -86,6 +87,9 @@ ${formatHelpContacts(legalCase)}
 **Live map searches**
 ${formatMapLinks(legalCase)}
 
+**Official sources to verify**
+${formatOfficialSources(legalCase)}
+
 **Ready-to-send email**
 ${buildEmailDraft(legalCase)}
 
@@ -104,6 +108,9 @@ ${formatHelpContacts(legalCase)}
 
 **Live map searches**
 ${formatMapLinks(legalCase)}
+
+**Official sources to verify**
+${formatOfficialSources(legalCase)}
 
 If someone is in immediate danger, call 112 first. For local offices, open a map search and call the listed place before visiting.`;
   }
@@ -136,6 +143,9 @@ ${formatHelpContacts(legalCase)}
 
 **Live map searches**
 ${formatMapLinks(legalCase)}
+
+**Official sources to verify**
+${formatOfficialSources(legalCase)}
 
 **Ready-to-send email**
 ${buildEmailDraft(legalCase)}
@@ -289,6 +299,12 @@ function formatMapLinks(legalCase) {
     .join("\n");
 }
 
+function formatOfficialSources(legalCase) {
+  return getOfficialSourcesForCase(legalCase)
+    .map((source) => `- [${source.label}](${source.url})`)
+    .join("\n");
+}
+
 function buildEmailDraft(legalCase) {
 
   const recipient = getDraftRecipient(legalCase);
@@ -338,10 +354,14 @@ function getDraftRecipient(legalCase) {
     contract: "[Opposite party / mediator / lawyer]",
     criminal: "[Station House Officer / investigating officer / court]",
     cyber_fraud: "[Cyber Crime Cell / bank fraud desk / platform grievance officer]",
+    disability: "[Institution grievance officer / disability-rights authority / legal aid]",
     defamation: "[Opposite party / platform grievance officer / lawyer]",
+    elections: "[Electoral registration officer / election authority / police if threats are involved]",
     environment: "[Municipal authority / State Pollution Control Board]",
     housing: "[Builder grievance officer / RERA authority / consumer commission]",
     insurance: "[Insurer grievance officer / insurance ombudsman]",
+    immigration: "[FRRO/FRO / official immigration authority / qualified immigration lawyer]",
+    insolvency: "[Lender authorised officer / insolvency professional / qualified lawyer]",
     intellectual_property: "[Platform IP team / opposite party / lawyer]",
     landlord: "[Landlord / rent authority / police station if threats are involved]",
     medical: "[Hospital grievance officer / medical superintendent / consumer commission]",
@@ -374,10 +394,14 @@ function getReliefLine(legalCase) {
     contract: "payment/recovery, performance of obligations, or a written settlement timeline",
     criminal: "lawful investigation, protection of rights, bail/summons guidance, and written acknowledgement",
     cyber_fraud: "freeze the transaction trail, register the cyber complaint, and preserve platform records",
+    disability: "accessible service or reasonable accommodation and a written decision",
     defamation: "takedown, apology/retraction, and restraint from repeating false allegations",
+    elections: "correction of electoral records, investigation of the complaint, and safety support where needed",
     environment: "inspection, stoppage of pollution, cleanup, and written compliance action",
     housing: "possession/refund, interest for delay, defect rectification, or RERA action",
     insurance: "reconsideration and payment of the valid claim with reasons in writing",
+    immigration: "written clarification, lawful review, or timely processing of the application",
+    insolvency: "a lawful response to the claim, time to present records, and appropriate resolution guidance",
     intellectual_property: "takedown, cease-and-desist, and protection of my intellectual property",
     landlord: "return of deposit, repair compliance, peaceful possession, or protection from illegal eviction",
     medical: "release of records, billing review, treatment explanation, and compensation where justified",

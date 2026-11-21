@@ -233,6 +233,24 @@ export const MAP_HELP_OPTIONS = [
   }
 ];
 
+const DEFAULT_OFFICIAL_SOURCES = [
+  { label: "India Code (central laws)", url: "https://indiacode.gov.in/" },
+  { label: "NALSA legal-aid services", url: "https://nalsa.gov.in/" }
+];
+
+const CATEGORY_OFFICIAL_SOURCES = {
+  banking: [{ label: "Reserve Bank of India", url: "https://www.rbi.org.in/" }],
+  business: [{ label: "Ministry of Corporate Affairs", url: "https://www.mca.gov.in/" }],
+  consumer: [{ label: "National Consumer Helpline", url: "https://consumerhelpline.gov.in/" }],
+  cyber_fraud: [{ label: "National Cyber Crime Reporting Portal", url: "https://cybercrime.gov.in/" }],
+  elections: [{ label: "Election Commission of India", url: "https://eci.gov.in/" }],
+  immigration: [{ label: "Bureau of Immigration", url: "https://boi.gov.in/" }],
+  intellectual_property: [{ label: "IP India", url: "https://ipindia.gov.in/" }],
+  passport: [{ label: "Passport Seva", url: "https://passportindia.gov.in/" }],
+  tax: [{ label: "Income Tax e-Filing", url: "https://www.incometax.gov.in/" }],
+  workplace: [{ label: "Ministry of Labour & Employment", url: "https://labour.gov.in/" }]
+};
+
 const DEFAULT_CONTACT_IDS = [
   "emergency-112",
   "legal-aid-15100",
@@ -266,6 +284,11 @@ export function getMapOptionsForCase(legalCase) {
   });
 
   return uniqueById(matched).slice(0, 5);
+}
+
+export function getOfficialSourcesForCase(legalCase) {
+  const category = legalCase?.category || "general";
+  return [...(CATEGORY_OFFICIAL_SOURCES[category] || []), ...DEFAULT_OFFICIAL_SOURCES].slice(0, 3);
 }
 
 export function createMapSearchUrl(query, coordinates) {

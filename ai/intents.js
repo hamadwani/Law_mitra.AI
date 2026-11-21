@@ -255,8 +255,6 @@ export const LEGAL_CATEGORIES = {
 
   passport: [
     "passport",
-    "visa",
-    "immigration",
     "police verification",
     "pcc",
     "regional passport office",
@@ -338,7 +336,18 @@ export const LEGAL_CATEGORIES = {
     "pan card",
     "personal information",
     "private data"
-  ]
+  ],
+
+  immigration: ["visa", "oci", "overstay", "frro", "foreigner registration", "deportation", "immigration", "entry denied"],
+  business: ["business registration", "company registration", "partnership", "llp", "msme", "udyam", "trade licence", "shop act", "business licence", "compliance notice"],
+  insolvency: ["insolvency", "bankruptcy", "loan default", "recovery notice", "debt recovery", "creditor", "guarantor", "nclt", "sarfaesi", "possession notice"],
+  arbitration: ["arbitration", "arbitrator", "arbitral award", "mediation", "commercial dispute", "arbitration clause", "conciliation"],
+  utilities: ["electricity bill", "power cut", "meter", "water bill", "water connection", "gas connection", "utility bill", "wrong bill", "disconnection"],
+  telecom: ["sim swap", "sim card", "mobile bill", "telecom", "broadband", "internet provider", "porting", "network complaint"],
+  disability: ["disability", "disabled", "accessible", "accessibility", "reasonable accommodation", "wheelchair", "disability certificate"],
+  child_welfare: ["adoption", "guardianship", "child welfare", "child abuse", "child labour", "missing child", "child protection", "juvenile"],
+  elections: ["voter id", "voter list", "electoral roll", "election complaint", "booth", "voting", "election commission"],
+  service_matters: ["government employee", "service matter", "disciplinary inquiry", "pension arrears", "retirement benefits", "armed forces", "ex serviceman", "service record", "departmental inquiry"]
 };
 
 const GREETING_PATTERNS = [
@@ -418,7 +427,17 @@ const STRONG_CATEGORY_KEYWORDS = {
     "fees",
     "university",
     "ragging"
-  ]
+  ],
+  immigration: ["visa", "overstay", "frro", "oci", "deportation"],
+  business: ["business registration", "company registration", "msme", "udyam", "trade licence"],
+  insolvency: ["insolvency", "bankruptcy", "nclt", "sarfaesi", "possession notice"],
+  arbitration: ["arbitration", "arbitral award", "arbitration clause"],
+  utilities: ["electricity bill", "water bill", "gas connection", "disconnection"],
+  telecom: ["sim swap", "telecom", "broadband", "porting"],
+  disability: ["disability", "reasonable accommodation", "accessibility"],
+  child_welfare: ["adoption", "guardianship", "child abuse", "missing child"],
+  elections: ["voter id", "electoral roll", "election commission"],
+  service_matters: ["government employee", "disciplinary inquiry", "pension arrears", "armed forces"]
 };
 
 export function normalizeInput(value) {

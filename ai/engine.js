@@ -15,6 +15,8 @@ import {
   responses
 } from "./responses.js";
 import { getRecentMessages, saveMessage } from "./memory.js";
+import { jurisdictionNote } from "./jurisdiction.js";
+import { recordCoverageGap } from "./coverage.js";
 
 const CASE_LIBRARY_TERMS = [
   "case",
@@ -61,10 +63,15 @@ export function generateAIResponse(message) {
   logClassification(classification);
 
   const response = buildResponse(cleanedMessage, classification);
+  const localizedResponse = classification.responseType === "legal"
+    ? { ...response, text: `${response.text}${jurisdictionNote()}` }
+    : response;
 
-  saveMessage("assistant", response.text);
+  if (!isUrgentSafetyMessage(cleanedMessage)) recordCoverageGap(classification);
 
-  return response;
+  saveMessage("assistant", localizedResponse.text);
+
+  return localizedResponse;
 }
 
 function buildResponse(message, classification) {
@@ -97,7 +104,33 @@ function buildResponse(message, classification) {
     };
   }
 
+  if (isUrgentSafetyMessage(message)) {
+    return {
+      text: responses.emergency,
+      suggestions: [
+        "I need immediate safety help",
+        "How do I preserve evidence safely?",
+        "Find legal aid near me"
+      ]
+    };
+  }
+
+  const clarification = buildClarificationResponse(message, classification);
+
+  if (clarification) {
+    return clarification;
+  }
+
   if (classification.responseType === "fallback") {
+    const catalogMatches = findBestCases(message, "general");
+    if (catalogMatches.length > 0) {
+      const [topCase, ...relatedCases] = catalogMatches;
+      return {
+        text: formatCaseResponse(topCase, { message, relatedCases: relatedCases.slice(0, 2) }),
+        suggestions: buildSuggestions(topCase)
+      };
+    }
+
     if (isBroadLibraryRequest(message)) {
       return {
         text: formatCaseLibrary(LEGAL_CASES),
@@ -188,20 +221,54 @@ function buildResponse(message, classification) {
     };
   }
 
-  if (isUrgentSafetyMessage(message)) {
+  return {
+    text: responses.general,
+    suggestions: buildSuggestions()
+  };
+}
+
+function buildClarificationResponse(message, classification) {
+
+  const currentText = normalize(message);
+  const conversationText = normalize(buildContext(message));
+  const hasCyberContext = /\b(scam|fraud|cheated|cheating|cyber)\b/.test(conversationText);
+
+  if (classification.intent === "cyber_fraud" || hasCyberContext) {
+    return buildCyberClarification(currentText, conversationText);
+  }
+
+  return null;
+}
+
+function buildCyberClarification(currentText, conversationText) {
+
+  const hasSpecificDetail = /\b(upi|otp|pin|password|bank|card|transaction|deducted|transfer|phishing|link|website|remote access|anydesk|teamviewer|hacked|instagram|facebook|telegram|whatsapp|blackmail|sextortion|photo|investment|job offer|loan app)\b/.test(conversationText);
+
+  if (hasSpecificDetail) return null;
+
+  const isMoneyFollowUp = /\b(money|payment|cash|amount|rupee|rs|loss)\b/.test(currentText);
+
+  if (isMoneyFollowUp) {
     return {
-      text: responses.emergency,
+      text: `I can help with a money-related scam. What happened to the money?\n\n- Was it sent through UPI, bank transfer, card, wallet, or cash?\n- Did you share an OTP, PIN, password, or screen access?\n- When did it happen, and do you have the transaction ID or screenshots?\n\nIf money was deducted or transferred, contact your bank immediately and call **1930** in India as soon as possible.`,
       suggestions: [
-        "How do I write a police complaint?",
-        "What evidence should I preserve?",
-        "Show police complaint remedies"
+        "Money was deducted from my bank account",
+        "I sent money by UPI to a scammer",
+        "I shared an OTP or PIN",
+        "I clicked a link and entered my bank details"
       ]
     };
   }
 
   return {
-    text: responses.general,
-    suggestions: buildSuggestions()
+    text: `I’m sorry this happened. To guide you correctly, what type of scam was it?\n\nTell me what happened in one or two lines, or choose the closest option below.`,
+    suggestions: [
+      "Money was deducted or I sent money by UPI/bank transfer",
+      "I shared an OTP, PIN, password, or screen access",
+      "I clicked a suspicious link or fake website",
+      "My WhatsApp, Instagram, or other account was hacked",
+      "Someone is blackmailing or threatening to share photos"
+    ]
   };
 }
 

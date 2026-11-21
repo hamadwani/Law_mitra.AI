@@ -1572,8 +1572,197 @@ export const LEGAL_CASES = [
       "Who is in possession of the property?",
       "Do you have certified copies of the disputed documents?"
     ]
+  },
+  {
+    id: "immigration-visa-foreigner-registration",
+    category: "immigration",
+    title: "Visa, OCI, foreigner registration, or immigration issue",
+    urgency: "medium",
+    summary: "Use this for visa refusal, overstay concerns, OCI matters, foreigner registration, immigration questioning, deportation concerns, or travel-document compliance.",
+    keywords: ["visa refusal", "visa rejected", "overstay", "foreigner registration", "frro", "oci", "deportation", "immigration", "entry denied"],
+    sanctions: ["Immigration authorities may seek documents, impose conditions, or take action under the applicable visa and immigration rules.", "A refusal or adverse action may have an administrative review or representation route depending on the visa type and facts."],
+    immediateActions: ["Check the expiry date and conditions on the visa or OCI document immediately.", "Keep all applications, acknowledgements, travel records, and official emails.", "Use the official immigration or FRRO channel; do not rely on agents for urgent status advice."],
+    evidence: ["Passport, visa or OCI card, application and acknowledgement numbers.", "Travel itinerary, entry/exit stamps, official notices, and correspondence."],
+    escalation: ["FRRO/FRO or the relevant official immigration portal", "Indian mission or consulate where applicable", "Qualified immigration lawyer for detention, removal, or urgent travel restrictions"],
+    questions: ["What document or visa type is involved?", "What is the deadline or expiry date?", "Did you receive a written refusal or notice?"]
+  },
+  {
+    id: "business-registration-licence-compliance",
+    category: "business",
+    title: "Business registration, licence, MSME, or regulatory compliance",
+    urgency: "medium",
+    summary: "Use this for company or partnership registration, shop and establishment issues, trade licences, GST registration, MSME/Udyam, local permits, or compliance notices.",
+    keywords: ["business registration", "company registration", "partnership", "llp", "msme", "udyam", "trade licence", "shop act", "business licence", "compliance notice"],
+    sanctions: ["Authorities may seek corrections, returns, fees, or compliance before granting or renewing a registration or licence.", "Non-compliance can lead to notices, penalties, suspension, or other action under the relevant law."],
+    immediateActions: ["Identify the exact registration, licence, department, and deadline involved.", "Preserve the notice, filings, payment receipts, and prior correspondence.", "Use the official portal or a qualified professional for time-sensitive filings."],
+    evidence: ["Registration certificate, licence, notice, filings, and payment challans.", "Constitution documents, address proof, invoices, and communication from the authority."],
+    escalation: ["Relevant registration or licensing authority", "Department grievance channel", "Company secretary, chartered accountant, or lawyer"],
+    questions: ["What type of entity or licence is involved?", "Which authority issued the notice?", "What is the filing or response deadline?"]
+  },
+  {
+    id: "debt-insolvency-recovery",
+    category: "insolvency",
+    title: "Debt recovery, insolvency, bankruptcy, or loan default",
+    urgency: "high",
+    summary: "Use this for loan-default notices, recovery action, business insolvency, personal-guarantor issues, bankruptcy concerns, or creditor payment disputes.",
+    keywords: ["insolvency", "bankruptcy", "loan default", "recovery notice", "debt recovery", "creditor", "guarantor", "nclt", "sarfaesi", "possession notice"],
+    sanctions: ["A creditor may pursue recovery or insolvency remedies only through the applicable legal process.", "Tribunals or courts may set timelines, approve a resolution process, or determine claims and priorities based on the case."],
+    immediateActions: ["Do not ignore a demand, possession, tribunal, or court notice.", "Collect loan agreements, statements, security documents, notices, and payment records.", "Get prompt professional advice before admitting liability, signing a settlement, or transferring assets."],
+    evidence: ["Loan and guarantee documents, account statements, notices, and repayment proof.", "Security documents, valuation papers, business records, and correspondence."],
+    escalation: ["Lender grievance channel or authorised officer", "Debt recovery/tribunal or insolvency forum where applicable", "Insolvency professional or qualified lawyer"],
+    questions: ["Is this a personal loan, secured loan, business debt, or guarantee?", "Have you received a formal notice or tribunal case number?", "What deadline is stated in the notice?"]
+  },
+  {
+    id: "arbitration-mediation-commercial-dispute",
+    category: "arbitration",
+    title: "Arbitration, mediation, or commercial dispute resolution",
+    urgency: "medium",
+    summary: "Use this for contract disputes with an arbitration clause, unpaid invoices, partnership disputes, mediation proposals, arbitral notices, or award-enforcement questions.",
+    keywords: ["arbitration", "arbitrator", "arbitral award", "mediation", "commercial dispute", "dispute resolution", "arbitration clause", "conciliation"],
+    sanctions: ["An arbitral tribunal may issue directions and an award within its authority under the agreement and applicable law.", "Courts may become involved for interim protection, appointment issues, challenge, or enforcement in defined circumstances."],
+    immediateActions: ["Read the dispute-resolution clause and every notice carefully.", "Preserve the contract, invoices, emails, delivery proof, and calculation of the claim.", "Check contractual and statutory deadlines before replying or appointing an arbitrator."],
+    evidence: ["Signed agreement and arbitration clause.", "Invoices, purchase orders, delivery records, emails, and payment ledger."],
+    escalation: ["Contractual mediation or arbitration institution", "Commercial court where court relief is required", "Commercial-disputes lawyer"],
+    questions: ["Does the contract contain an arbitration or mediation clause?", "What amount and obligation are disputed?", "Have you received a notice invoking arbitration?"]
+  },
+  {
+    id: "utility-electricity-water-gas-billing",
+    category: "utilities",
+    title: "Electricity, water, gas, or utility billing and disconnection dispute",
+    urgency: "medium",
+    summary: "Use this for incorrect utility bills, meter disputes, wrongful disconnection, delayed connection, water-supply complaints, or gas-service issues.",
+    keywords: ["electricity bill", "power cut", "meter", "water bill", "water connection", "gas connection", "utility bill", "wrong bill", "disconnection"],
+    sanctions: ["The utility may inspect, correct billing, or take action only under its applicable supply rules and procedures.", "A grievance authority or consumer forum may direct correction, service restoration, or compensation where justified."],
+    immediateActions: ["Raise a written complaint and retain the complaint/reference number.", "Photograph the meter and preserve bills, payment receipts, and disconnection notices.", "Pay any undisputed portion where appropriate while contesting the disputed amount in writing."],
+    evidence: ["Bills, meter photographs, payment receipts, complaint numbers, and notices.", "Previous consumption history and connection documents."],
+    escalation: ["Utility grievance officer or consumer grievance forum", "Electricity ombudsman or local utility authority where applicable", "Consumer commission for eligible service disputes"],
+    questions: ["Which utility and city/state is involved?", "Was there a disconnection or only a billing dispute?", "What complaint number and bill amount do you have?"]
+  },
+  {
+    id: "telecom-mobile-internet-service",
+    category: "telecom",
+    title: "Mobile, internet, SIM, or telecom service dispute",
+    urgency: "medium",
+    summary: "Use this for SIM-swap fraud, billing disputes, mobile-number porting, unwanted service activation, broadband failure, or telecom-provider complaints.",
+    keywords: ["sim swap", "sim card", "mobile bill", "telecom", "broadband", "internet provider", "porting", "network complaint", "mobile number"],
+    sanctions: ["The provider may investigate, correct service or billing records, and take account-security steps.", "Regulatory or consumer remedies may be available after the provider's grievance process, depending on the issue."],
+    immediateActions: ["Secure the account and bank/UPI access immediately if a SIM swap is suspected.", "Record the provider complaint number and preserve bills, SMS messages, and service requests.", "Do not share OTPs, SIM details, or account credentials with callers."],
+    evidence: ["Bills, service requests, porting records, SMS/email alerts, and identity-verification records.", "Provider complaint numbers and screenshots of account changes."],
+    escalation: ["Telecom provider grievance officer", "Relevant telecom grievance or consumer channel", "Cybercrime reporting for SIM-swap financial fraud"],
+    questions: ["Is this billing, service outage, porting, or suspected SIM swap?", "Which provider and complaint number are involved?", "Was money or account access affected?"]
+  },
+  {
+    id: "disability-accessibility-discrimination",
+    category: "disability",
+    title: "Disability rights, accessibility, accommodation, or discrimination",
+    urgency: "medium",
+    summary: "Use this for inaccessible public services, education or workplace accommodation, disability discrimination, benefit delays, or denial of equal access.",
+    keywords: ["disability", "disabled", "accessible", "accessibility", "reasonable accommodation", "wheelchair", "discrimination disability", "disability certificate"],
+    sanctions: ["Institutions may be required to examine an accessibility or accommodation complaint under applicable law and policy.", "A competent authority, commission, court, or employer process may order corrective action where a violation is established."],
+    immediateActions: ["Ask for the accommodation or accessibility change in writing and state the date needed.", "Preserve medical/disability documents only to the extent necessary, plus emails, notices, and photos.", "Seek urgent support if denial affects health, education, work, or safety."],
+    evidence: ["Written request, response, disability certificate where relevant, and photographs or recordings of barriers.", "Employment, school, service, or benefit records showing the impact."],
+    escalation: ["Institution grievance officer", "State/central disability-rights authority or commission", "Legal aid or rights-focused lawyer"],
+    questions: ["Which service, school, employer, or authority denied access?", "What accommodation did you request?", "Do you have the refusal in writing?"]
+  },
+  {
+    id: "adoption-guardianship-child-welfare",
+    category: "child_welfare",
+    title: "Adoption, guardianship, child welfare, or child-protection concern",
+    urgency: "high",
+    summary: "Use this for adoption-process questions, guardianship, child neglect, child labour, missing-child reports, abuse concerns, or child-welfare services.",
+    keywords: ["adoption", "guardianship", "child welfare", "child abuse", "child labour", "missing child", "child protection", "orphan", "juvenile"],
+    sanctions: ["Child-protection authorities and courts can take protective, welfare, guardianship, or other action based on the child's best interests and applicable procedure.", "Abuse, trafficking, exploitation, or child-labour concerns can require immediate reporting to the competent authorities."],
+    immediateActions: ["If a child is in immediate danger, call 112 or the child-help service and contact police.", "Do not conduct private adoption arrangements or share a child's identity/photos publicly.", "Preserve messages, medical records, location details, and any prior complaint references."],
+    evidence: ["Identity and relationship documents, court orders, school/medical records, and official notices.", "Messages, photographs, witness details, and prior complaint acknowledgements."],
+    escalation: ["Police or child-protection authority", "Child welfare committee or authorised adoption channel", "Family court or legal-aid lawyer"],
+    questions: ["Is there immediate danger, a missing child, adoption, or guardianship issue?", "Which city/state and authority is involved?", "Is there an existing court or child-welfare order?"]
+  },
+  {
+    id: "election-voter-id-electoral-complaint",
+    category: "elections",
+    title: "Voter ID, electoral roll, election complaint, or political intimidation",
+    urgency: "medium",
+    summary: "Use this for voter-registration errors, voter ID issues, electoral-roll corrections, campaigning complaints, voting obstruction, or election-related intimidation.",
+    keywords: ["voter id", "voter list", "electoral roll", "election complaint", "booth", "voting", "election commission", "political intimidation"],
+    sanctions: ["Election authorities may correct records, investigate complaints, and take action under election law and the applicable code of conduct.", "Threats, violence, bribery, or obstruction may also require police reporting."],
+    immediateActions: ["Keep the electoral-roll entry, application/reference number, screenshots, and polling-station details.", "Report threats or violence to police immediately; do not confront armed or violent persons.", "Use official election channels for registration and conduct complaints."],
+    evidence: ["Voter ID, roll entry, application number, photos/videos where safe, and witness details.", "Complaint acknowledgements, notices, and polling-station details."],
+    escalation: ["Electoral registration officer or election authority", "Police for threats, violence, bribery, or obstruction", "Legal aid for urgent voting-rights issues"],
+    questions: ["Is the issue registration, roll correction, voting, or a safety complaint?", "Which constituency and election are involved?", "Do you have an application or complaint number?"]
+  },
+  {
+    id: "armed-forces-veteran-service-matter",
+    category: "service_matters",
+    title: "Government service, armed-forces, pension, or service-record dispute",
+    urgency: "medium",
+    summary: "Use this for government-service disciplinary matters, pension and retirement benefits, armed-forces service records, ex-servicemen issues, or departmental decisions.",
+    keywords: ["government employee", "service matter", "disciplinary inquiry", "pension arrears", "retirement benefits", "armed forces", "ex serviceman", "service record", "departmental inquiry"],
+    sanctions: ["The department may conduct a process or review under the applicable service rules, subject to procedural safeguards.", "Tribunal or court remedies may be available for eligible service, pension, or disciplinary disputes."],
+    immediateActions: ["Preserve the order, charge sheet, service book extracts, pension papers, and representations.", "Calendar the response, appeal, or review deadline stated in every order.", "Use the departmental grievance or appeal route before missing a formal deadline."],
+    evidence: ["Appointment and service records, orders, pay slips, pension papers, and representations.", "Charge sheet, inquiry notices, witness documents, and acknowledgement receipts."],
+    escalation: ["Departmental grievance or appellate authority", "Relevant service tribunal or pension authority", "Service-law lawyer or veterans' legal-aid support"],
+    questions: ["Is this pension, disciplinary action, promotion, pay, or service record?", "What order and deadline were issued?", "Are you a civilian employee, serving member, or veteran?"]
   }
 ];
+
+const CUSTOM_CASES_KEY = "lawmitra_custom_cases_v1";
+
+loadCustomCases().forEach((legalCase) => LEGAL_CASES.push(legalCase));
+
+export function saveCustomCases(value) {
+  const parsed = typeof value === "string" ? JSON.parse(value) : value;
+  if (!Array.isArray(parsed)) throw new Error("The catalogue must be a JSON array.");
+
+  const cases = parsed.map(normalizeCustomCase);
+  try {
+    localStorage.setItem(CUSTOM_CASES_KEY, JSON.stringify(cases));
+  } catch {
+    throw new Error("Browser storage is unavailable.");
+  }
+  return cases;
+}
+
+export function exportCustomCases() {
+  return JSON.stringify(loadCustomCases(), null, 2);
+}
+
+function loadCustomCases() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CUSTOM_CASES_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed.map(normalizeCustomCase) : [];
+  } catch {
+    return [];
+  }
+}
+
+function normalizeCustomCase(value) {
+  if (!value || typeof value !== "object") throw new Error("Each catalogue entry must be an object.");
+  const id = String(value.id || "").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+  const category = String(value.category || "").trim().toLowerCase().replace(/[^a-z0-9_]+/g, "_");
+  const title = String(value.title || "").trim();
+  const summary = String(value.summary || "").trim();
+  if (!id || !category || !title || !summary) {
+    throw new Error("Each entry requires id, category, title, and summary.");
+  }
+
+  const list = (items) => Array.isArray(items)
+    ? items.filter((item) => typeof item === "string" && item.trim()).map((item) => item.trim()).slice(0, 12)
+    : [];
+
+  return {
+    id,
+    category,
+    title: title.slice(0, 160),
+    urgency: ["low", "medium", "high"].includes(value.urgency) ? value.urgency : "medium",
+    summary: summary.slice(0, 800),
+    keywords: list(value.keywords),
+    sanctions: list(value.sanctions),
+    immediateActions: list(value.immediateActions),
+    evidence: list(value.evidence),
+    escalation: list(value.escalation),
+    questions: list(value.questions)
+  };
+}
 
 export function getCasesByCategory(category) {
   return LEGAL_CASES.filter((legalCase) => legalCase.category === category);

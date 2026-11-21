@@ -1,11 +1,11 @@
-const MEMORY_KEY = "nyaymitra_memory";
+const MEMORY_KEY = "lawmitra_memory";
 const MAX_MESSAGES = 60;
 
 export let memory = [];
 
 function canUseStorage() {
 
-  return typeof localStorage !== "undefined";
+  return typeof sessionStorage !== "undefined";
 }
 
 export function saveMessage(role, content) {
@@ -22,7 +22,7 @@ export function saveMessage(role, content) {
 
   try {
 
-    localStorage.setItem(
+    sessionStorage.setItem(
       MEMORY_KEY,
       JSON.stringify(memory)
     );
@@ -38,7 +38,7 @@ export function loadMemory() {
 
   try {
 
-    const data = localStorage.getItem(MEMORY_KEY);
+    const data = sessionStorage.getItem(MEMORY_KEY);
 
     if (!data) return;
 
@@ -63,7 +63,7 @@ export function clearMemory() {
 
   try {
 
-    localStorage.removeItem(MEMORY_KEY);
+    sessionStorage.removeItem(MEMORY_KEY);
   } catch (error) {
 
     console.warn("Unable to clear conversation memory", error);
